@@ -1,0 +1,18 @@
+{% extends 'hub/base.html' %}
+
+{% block content %}
+<h2>Welcome to PrimeDevelopers</h2>
+<p>PrimeDevelopers is a global startup hub where clients can source developers and manage project requests.</p>
+<div class="card">
+    <h3>Summary</h3>
+    <ul>
+        <li>Developers: {{ developer_count }}</li>
+        <li>Client requests: {{ request_count }}</li>
+    </ul>
+</div>
+<div class="card">
+    <h3>Quick Actions</h3>
+    <a class="btn" href="{% url 'hub:developer_create' %}">Add Developer</a>
+    <a class="btn" href="{% url 'hub:clientrequest_create' %}">Add Client Request</a>
+</div>
+{% endblock %}

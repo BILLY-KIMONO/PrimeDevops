@@ -1,0 +1,16 @@
+{% extends 'hub/base.html' %}
+
+{% block content %}
+<h2>Developers</h2>
+<a class="btn" href="{% url 'hub:developer_create' %}">Add Developer</a>
+{% if developers %}
+    {% for developer in developers %}
+        <div class="card">
+            <strong>{{ developer.name }}</strong> - {{ developer.email }} - {% if developer.availability %}Available{% else %}Unavailable{% endif %}
+            <p>Skills: {{ developer.skills }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No developers found yet.</p>
+{% endif %}
+{% endblock %}

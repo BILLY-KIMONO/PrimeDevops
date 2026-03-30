@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeDevelopers</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f9fa; }
+        header { background: #212529; color: #fff; padding: 1rem; }
+        nav a { color: #fff; margin-right: 1rem; text-decoration: none; }
+        main { padding: 1rem; }
+        .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 1.5rem; border-radius: 8px; }
+        .card { border: 1px solid #ddd; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+        .btn { display: inline-block; background: #007bff; color: white; padding: 0.4rem 0.8rem; border-radius: 4px; text-decoration: none; }
+        .btn:hover { background: #0056b3; }
+        form .btn { display: inline-block; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>PrimeDevelopers</h1>
+        <p>Global hub for sourcing and managing developer talent.</p>
+        <nav>
+            <a href="{% url 'hub:home' %}">Home</a>
+            <a href="{% url 'hub:developer_list' %}">Developers</a>
+            <a href="{% url 'hub:clientrequest_list' %}">Client Requests</a>
+        </nav>
+    </div>
+</header>
+<main>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+</body>
+</html>

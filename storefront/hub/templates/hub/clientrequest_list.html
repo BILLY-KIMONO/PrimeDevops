@@ -1,0 +1,17 @@
+{% extends 'hub/base.html' %}
+
+{% block content %}
+<h2>Client Requests</h2>
+<a class="btn" href="{% url 'hub:clientrequest_create' %}">Add Client Request</a>
+{% if requests %}
+    {% for req in requests %}
+        <div class="card">
+            <strong>{{ req.client_name }}</strong> - {{ req.budget }} USD
+            <p>{{ req.project_description }}</p>
+            <p>Assigned developer: {{ req.developer|default:'Unassigned' }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>No client requests yet.</p>
+{% endif %}
+{% endblock %}

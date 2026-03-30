@@ -1,0 +1,9 @@
+{% extends 'hub/base.html' %}
+
+{% block content %}
+<h2>Add New Developer</h2>
+<form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Save Developer</button>
+</form>
+{% endblock %}
